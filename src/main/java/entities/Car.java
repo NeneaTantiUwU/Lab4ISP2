@@ -3,40 +3,20 @@ package entities;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "car")
+@Table(name = "cars")
 public class Car {
 
-
     @Id
+    @GeneratedValue
     private Long id;
-    @Column(name = "cars")
-    private String cars;
-    private String licensePlate;
-    private String parkingSpot;
 
-    @ManyToOne
-    @JoinColumn(name = "car_id")
-    private Car car;
+    private String licensePlate;
+
+    private String parkingSpot;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
-
-    public User getOwner() {
-        return owner;
-    }
-
-    public void setOwner(User owner) {
-        this.owner = owner;
-    }
-
-    public Car getCar() {
-        return car;
-    }
-
-    public void setCar(Car car) {
-        this.car = car;
-    }
 
     public Long getId() {
         return id;
@@ -44,10 +24,6 @@ public class Car {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getCars() {
-        return cars;
     }
 
     public String getLicensePlate() {
@@ -66,7 +42,11 @@ public class Car {
         this.parkingSpot = parkingSpot;
     }
 
-    public void setCars(String cars) {
-        this.cars = cars;
+    public User getOwner() {
+        return owner;
+    }
+
+    public void setOwner(User owner) {
+        this.owner = owner;
     }
 }

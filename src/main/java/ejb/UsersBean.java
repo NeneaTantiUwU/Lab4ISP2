@@ -13,9 +13,9 @@ import java.util.List;
 import java.util.logging.Logger;
 
 @Stateless
-public class UserBean {
+public class UsersBean {
 
-    private static final Logger LOG = Logger.getLogger(UserBean.class.getName());
+    private static final Logger LOG = Logger.getLogger(UsersBean.class.getName());
 
     @PersistenceContext
     EntityManager entityManager;

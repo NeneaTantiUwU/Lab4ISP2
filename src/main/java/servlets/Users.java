@@ -1,7 +1,7 @@
 package servlets;
 
 import common.UserDto;
-import ejb.UserBean;
+import ejb.UsersBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -16,12 +16,12 @@ import java.util.List;
 public class Users extends HttpServlet {
 
     @Inject
-    UserBean userBean;
+    UsersBean usersBean;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        List<UserDto> users = userBean.findAllUsers();
+        List<UserDto> users = usersBean.findAllUsers();
         request.setAttribute("users", users);
         request.getRequestDispatcher("/WEB-INF/pages/users.jsp").forward(request, response);
     }

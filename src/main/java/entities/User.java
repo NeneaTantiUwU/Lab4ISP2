@@ -6,7 +6,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 public class User {
 
 
@@ -17,9 +17,6 @@ public class User {
     private String password;
     private String email;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "owner_id", nullable = false)
-    private User owner;
 
     @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private Set<Car> cars = new LinkedHashSet<>();
