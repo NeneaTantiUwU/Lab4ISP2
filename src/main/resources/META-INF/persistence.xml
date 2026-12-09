@@ -7,9 +7,11 @@
         <jta-data-source>jdbc/ParkingLotResource</jta-data-source>
         <class>entities.User</class>
         <class>entities.Car</class>
+        <class>entities.UserGroup</class>
 
         <properties>
-            <property name="jakarta.persistence.schema-generation.database.action" value="create-or-extend-tables"/>
+            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
         </properties>
 
     </persistence-unit>

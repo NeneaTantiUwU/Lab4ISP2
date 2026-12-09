@@ -11,6 +11,7 @@ public class User {
 
 
     @Id
+    @GeneratedValue
     private Long id;
     @Column(name = "username")
     private String username;
