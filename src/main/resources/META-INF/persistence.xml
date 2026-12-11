@@ -8,6 +8,7 @@
         <class>entities.User</class>
         <class>entities.Car</class>
         <class>entities.UserGroup</class>
+        <class>entities.CarPhoto</class>
 
         <properties>
             <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
