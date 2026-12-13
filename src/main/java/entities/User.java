@@ -1,6 +1,10 @@
 package entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -13,9 +17,19 @@ public class User {
     @Id
     @GeneratedValue
     private Long id;
-    @Column(name = "username")
+    @NotBlank
+    @Size(max = 100)
+    @Column(name = "username", unique = true, nullable = false, length = 100)
     private String username;
+
+    @NotNull
+    @Column(nullable = false)
     private String password;
+
+    @NotBlank
+    @Email
+    @Size(max = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String email;
 
 

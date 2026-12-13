@@ -24,4 +24,7 @@
     <security-role>
         <role-name>WRITE_USERS</role-name>
     </security-role>
+    <security-role>
+        <role-name>INVOICING</role-name>
+    </security-role>
 </web-app>

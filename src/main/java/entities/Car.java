@@ -1,6 +1,8 @@
 package entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "cars")
@@ -10,10 +12,17 @@ public class Car {
     @GeneratedValue
     private Long id;
 
+    @NotNull
+    @Size(min = 3, max = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String licensePlate;
 
+    @NotNull
+    @Size(min = 3, max = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String parkingSpot;
 
+    @NotNull
     @ManyToOne(optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
